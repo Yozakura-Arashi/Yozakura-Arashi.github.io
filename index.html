@@ -1,7 +1,156 @@
----
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: home
-author_profile: true
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: Replace the browser tab title and search description. -->
+  <title>Your Name | Academic Homepage</title>
+  <meta name="description" content="Academic homepage of Your Name, with research interests, publications, and contact information.">
+  <style>
+    :root {
+      --paper: #f8f7f4;
+      --ink: #202038;
+      --muted: #56576d;
+      --accent: #514092;
+      --line: #dedce5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1.25rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2 { margin: 0; font-family: Georgia, serif; line-height: 1.1; }
+    h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 500; letter-spacing: -.06em; }
+    h2 { font-size: 1.75rem; font-weight: 500; }
+    p { margin: .7rem 0 0; }
+    .wrap { width: min(64rem, calc(100% - 3rem)); margin-inline: auto; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5rem 1.5rem;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav a { font-size: .9rem; font-weight: 600; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+      align-items: center;
+      gap: clamp(1.5rem, 6vw, 5rem);
+      padding-block: clamp(2rem, 7vw, 5rem);
+    }
+    .role { margin: 0 0 .65rem; color: var(--accent); font-weight: 650; }
+    .bio { max-width: 55ch; margin-top: 1.2rem; color: var(--muted); font-size: 1.075rem; }
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 48% 48% 1rem 1rem;
+      background: radial-gradient(circle at 28% 22%, #f3eefc, #d7ccef 65%, #c3b5e7);
+      color: #47367f;
+      font: clamp(2rem, 5vw, 4rem)/1 Georgia, serif;
+      object-fit: cover;
+    }
+    .details { padding-bottom: 2.25rem; }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .row p:first-child { margin-top: 0; }
+    .row ul { margin: 0; padding-left: 1.15rem; }
+    .row li + li { margin-top: .35rem; }
+    .note { display: block; color: var(--muted); font-size: .9rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; overflow-wrap: anywhere; }
+
+    @media (max-width: 40rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .nav { justify-content: flex-start; gap: .5rem 1rem; }
+      .intro { grid-template-columns: 1fr; }
+      .portrait { width: 6.5rem; grid-row: 1; }
+      .row { grid-template-columns: 1fr; gap: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <!-- EDIT: Remove the matching link if you remove a section below. -->
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <!-- EDIT: Add your role and institution, full name, and two short sentences. -->
+        <p class="role">[Your Role] · [Your Institution]</p>
+        <h1 id="name">Your Name</h1>
+        <p class="bio">
+          I study [your field], with a focus on [specific topic].
+          My current work explores [a question or project you are working on].
+        </p>
+      </div>
+      <!-- EDIT: Change YN to your initials, or replace the div with the image below.
+           Upload profile.jpg alongside index.html and update the alt text. -->
+      <div class="portrait" aria-hidden="true">YN</div>
+      <!-- <img class="portrait" src="profile.jpg" alt="Portrait of Your Name" width="208" height="208"> -->
+    </section>
+
+    <div class="details">
+      <section class="row" id="research">
+        <h2>Research</h2>
+        <!-- EDIT: List two or three research interests. -->
+        <ul>
+          <li>[Research topic or method]</li>
+          <li>[Research question or application]</li>
+        </ul>
+      </section>
+
+      <section class="row" id="education">
+        <h2>Education</h2>
+        <!-- EDIT: Enter your most recent degree first. Duplicate the paragraph for more entries. -->
+        <div>
+          <p><strong>[Degree] in [Field]</strong><span class="note">[University] · [Start year]–[End year]</span></p>
+        </div>
+      </section>
+
+      <section class="row" id="publications">
+        <h2>Publications</h2>
+        <!-- EDIT: Replace the sample with your paper or project. Duplicate the paragraph for more entries. -->
+        <div>
+          <p>
+            <strong>[Paper or project title]</strong>
+            <span class="note">[Authors] · [Venue or project type] · [Year]</span>
+            <!-- <a href="PASTE_PAPER_URL_HERE">Read the paper</a> -->
+          </p>
+        </div>
+      </section>
+
+      <section class="row" id="contact">
+        <h2>Contact</h2>
+        <!-- EDIT: Replace the email in both places. Uncomment links after adding real URLs or files. -->
+        <div class="links">
+          <a href="mailto:you@example.com">you@example.com</a>
+          <!-- <a href="PASTE_SCHOLAR_PROFILE_URL_HERE">Google Scholar</a> -->
+          <!-- <a href="cv.pdf">CV (PDF)</a> Upload cv.pdf alongside index.html. -->
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
